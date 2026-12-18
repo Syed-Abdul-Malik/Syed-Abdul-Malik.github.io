@@ -1,0 +1,11 @@
+# Local helper/diagnostic files and duplicate frame extracts
+autofix.ps1
+frame-inspector.html
+frames_1_2/
+frames_2_3/
+*.zip
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

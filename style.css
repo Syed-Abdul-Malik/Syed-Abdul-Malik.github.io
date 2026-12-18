@@ -1,0 +1,576 @@
+/* =========================================================================
+   ANTI GRAVITY PORTFOLIO — UNIFIED EMBER-OBSIDIAN DESIGN SYSTEM
+   Single-hue palette (Hue 34° Amber-Gold), single left rail, eased scrims,
+   no thin small text, svh full-screen sizing, high-contrast focus rings.
+   ========================================================================= */
+
+/* ── 1. Design System Tokens ───────────────────────────────────────────── */
+:root {
+  /* Single Hue Palette (Hue = 34° Warm Amber / Ember Gold) */
+  --hue:            34;
+  --bg-obsidian:    hsl(34, 35%, 2%);
+  --scrim-base:     34, 42%, 3%;
+
+  --ink-primary:    hsl(34, 35%, 95%);
+  --ink-body:       hsl(34, 24%, 87%);
+  --ink-muted:      hsl(34, 22%, 70%);
+
+  --accent:         hsl(34, 72%, 58%);
+  --accent-bright:  hsl(34, 92%, 68%);
+  --accent-dim:     hsla(34, 72%, 58%, 0.24);
+  --accent-hairline:hsla(34, 65%, 58%, 0.16);
+
+  /* Color-tinted shadows (never pure grey/black) */
+  --shadow-ink:     0 2px 24px hsla(28, 80%, 3%, 0.92), 0 1px 6px hsla(28, 70%, 4%, 0.85);
+  --shadow-glow:    0 0 28px hsla(34, 92%, 55%, 0.24);
+
+  /* Single Alignment Rail */
+  --rail-x:         clamp(2.75rem, 6.5vw, 5.75rem);
+  --gutter:         2.5rem;
+  --col-max:        min(560px, 46vw);
+
+  /* Typography */
+  --font-display:   'Cinzel', Georgia, serif;
+  --font-sans:      'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:      'JetBrains Mono', ui-monospace, monospace;
+
+  /* Motion */
+  --ease-expo:      cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── 2. Reset, Focus Ring & Overflow Guard ─────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto;
+  overflow-x: clip;
+  max-width: 100%;
+  background: var(--bg-obsidian);
+}
+
+body {
+  background: var(--bg-obsidian);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  hanging-punctuation: first allow-end last;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ── 3. Full-Screen Stage (svh) & Eased Gradients ──────────────────────── */
+#frame-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  z-index: 0;
+  background: var(--bg-obsidian);
+  overflow: hidden;
+}
+
+#frame-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Multi-stop cubic-eased left scrim — zero boxy border, melts into fire */
+.stage-scrim--left {
+  background: linear-gradient(
+    to right,
+    hsla(var(--scrim-base), 0.94) 0%,
+    hsla(var(--scrim-base), 0.89) 14%,
+    hsla(var(--scrim-base), 0.78) 28%,
+    hsla(var(--scrim-base), 0.56) 42%,
+    hsla(var(--scrim-base), 0.28) 54%,
+    hsla(var(--scrim-base), 0.08) 65%,
+    hsla(var(--scrim-base), 0)    76%
+  );
+}
+
+/* Eased bottom grounding scrim */
+.stage-scrim--bottom {
+  background: linear-gradient(
+    to top,
+    hsla(var(--scrim-base), 0.88) 0%,
+    hsla(var(--scrim-base), 0.64) 12%,
+    hsla(var(--scrim-base), 0.30) 26%,
+    hsla(var(--scrim-base), 0.08) 40%,
+    hsla(var(--scrim-base), 0)    54%
+  );
+}
+
+/* ── 4. Preload Screen ─────────────────────────────────────────────────── */
+#preload-screen {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-obsidian);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  transition: opacity 0.75s var(--ease-expo);
+}
+
+#preload-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preload-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.preload-monogram {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 10vw, 6rem);
+  font-weight: 900;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  color: var(--ink-primary);
+  text-shadow: var(--shadow-glow);
+  animation: ember-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes ember-pulse {
+  from { opacity: 0.45; }
+  to   { opacity: 1; }
+}
+
+.preload-bar-wrap {
+  width: min(260px, 65vw);
+  height: 2px;
+  background: var(--accent-hairline);
+  overflow: hidden;
+}
+
+.preload-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  box-shadow: var(--shadow-glow);
+  transition: width 0.16s linear;
+}
+
+#preload-status {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ── 5. Page Panels (Group-Level Composited Fade) ──────────────────────── */
+.page-panel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  isolation: isolate;
+  will-change: opacity, transform;
+}
+
+.panel-content {
+  position: absolute;
+  left: calc(var(--rail-x) - var(--gutter));
+  width: min(calc(var(--col-max) + var(--gutter)), calc(100% - var(--rail-x) + var(--gutter) - 1.5rem));
+}
+
+/* Page 1 anchors lower-left; Pages 2 & 3 anchor vertically centered */
+.landing-pos {
+  bottom: 7svh;
+  width: min(calc(600px + var(--gutter)), calc(100% - var(--rail-x) + var(--gutter) - 1.5rem));
+}
+
+.left-pos {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Group slide-up transition */
+.slide-target {
+  transform: translateY(calc(-50% + 22px));
+  transition: transform 0.7s var(--ease-expo);
+}
+
+.slide-target.slid-in {
+  transform: translateY(-50%);
+}
+
+/* Single unified left-edge stack — every child starts at --rail-x */
+.editorial-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: var(--gutter);
+  max-height: 84svh;
+  overflow-y: auto;
+  overflow-x: visible;
+  scrollbar-width: none;
+}
+
+.editorial-stack::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── 6. Unified Typography & Highlights ────────────────────────────────── */
+.mono-num,
+.mono-inline {
+  font-family: var(--font-mono);
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+.mono-inline {
+  font-size: 0.92em;
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.eyebrow {
+  position: relative;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  text-shadow: var(--shadow-ink);
+  margin-bottom: 0.75rem;
+}
+
+/* Hang index numbers outside the left edge so all text stays flush */
+.section-index {
+  position: absolute;
+  right: calc(100% + 0.85rem);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+#p1-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18rem;
+  text-shadow: var(--shadow-ink);
+}
+
+.h1-greeting {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.h1-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 3.35rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-primary);
+  line-height: 1.02;
+  text-shadow: var(--shadow-ink), var(--shadow-glow);
+}
+
+.accent-rule {
+  width: 56px;
+  height: 2px;
+  margin: 1rem 0 1.15rem;
+  background: linear-gradient(90deg, var(--accent-bright), hsla(var(--hue), 72%, 58%, 0));
+  box-shadow: var(--shadow-glow);
+}
+
+.subheadline {
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-body);
+  text-shadow: var(--shadow-ink);
+  max-width: 44ch;
+}
+
+.hl {
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: hsla(var(--hue), 85%, 64%, 0.48);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.hl-titles {
+  color: var(--accent-bright);
+  font-weight: 500;
+}
+
+/* Scroll Cue — Mouse with Middle Scroll Wheel */
+.scroll-cue {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  white-space: nowrap;
+  color: var(--accent-bright);
+  text-shadow: var(--shadow-ink);
+}
+
+.mouse-icon {
+  flex-shrink: 0;
+  overflow: visible;
+  filter: drop-shadow(0 2px 10px hsla(28, 80%, 3%, 0.9)) drop-shadow(0 0 12px hsla(34, 92%, 55%, 0.22));
+}
+
+.mouse-shell {
+  fill: hsla(var(--hue), 72%, 58%, 0.08);
+  stroke: var(--accent-bright);
+  stroke-width: 1.5;
+}
+
+.mouse-seam {
+  stroke: hsla(var(--hue), 72%, 58%, 0.38);
+  stroke-width: 1;
+}
+
+.mouse-wheel-housing {
+  fill: hsla(var(--hue), 42%, 6%, 0.72);
+  stroke: hsla(var(--hue), 72%, 58%, 0.45);
+  stroke-width: 1;
+}
+
+.mouse-wheel {
+  fill: var(--accent-bright);
+  animation: wheel-scroll 1.8s var(--ease-expo) infinite;
+}
+
+.cue-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes wheel-scroll {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  65% {
+    transform: translateY(3.2px);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ── 7. Page 2 — Editorial Bio ─────────────────────────────────────────── */
+.bio-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  width: 100%;
+}
+
+.body-text {
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+  font-weight: 400;
+  line-height: 1.68;
+  color: var(--ink-body);
+  text-shadow: var(--shadow-ink);
+  hanging-punctuation: first allow-end last;
+}
+
+/* ── 8. Page 3 — Flush-Edge Competencies List ──────────────────────────── */
+.skills-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.skill-row {
+  position: relative;
+  padding: 0.68rem 0;
+  border-bottom: 1px solid var(--accent-hairline);
+  transform: translateY(8px);
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.skill-row:first-child {
+  padding-top: 0.2rem;
+}
+
+.skill-row:last-child {
+  border-bottom: none;
+}
+
+#page-3.is-visible .skill-row {
+  transform: translateY(0);
+}
+
+#page-3.is-visible .skill-row:nth-child(1) { transition-delay: 0.03s; }
+#page-3.is-visible .skill-row:nth-child(2) { transition-delay: 0.06s; }
+#page-3.is-visible .skill-row:nth-child(3) { transition-delay: 0.09s; }
+#page-3.is-visible .skill-row:nth-child(4) { transition-delay: 0.12s; }
+#page-3.is-visible .skill-row:nth-child(5) { transition-delay: 0.15s; }
+#page-3.is-visible .skill-row:nth-child(6) { transition-delay: 0.18s; }
+#page-3.is-visible .skill-row:nth-child(7) { transition-delay: 0.21s; }
+#page-3.is-visible .skill-row:nth-child(8) { transition-delay: 0.24s; }
+
+/* Hang numbered markers outside the left edge so all text starts on --rail-x */
+.skill-marker {
+  position: absolute;
+  right: calc(100% + 0.85rem);
+  top: 0.78rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.skill-row:first-child .skill-marker {
+  top: 0.3rem;
+}
+
+.skill-text {
+  display: block;
+  font-size: clamp(0.88rem, 1.05vw, 0.96rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-body);
+  text-shadow: var(--shadow-ink);
+}
+
+.skill-row--highlight {
+  border-bottom-color: hsla(var(--hue), 72%, 58%, 0.32);
+}
+
+.skill-label {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+/* ── 9. Edge Progress Indicator ────────────────────────────────────────── */
+#scroll-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100vh;
+  height: 100svh;
+  background: hsla(var(--hue), 40%, 50%, 0.08);
+  z-index: 20;
+}
+
+#scroll-progress-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, var(--accent), var(--accent-bright));
+  box-shadow: var(--shadow-glow);
+}
+
+/* ── 10. Responsive Breakpoints (Zero Horizontal Scroll) ───────────────── */
+@media (max-width: 900px) {
+  :root {
+    --rail-x: 2rem;
+    --gutter: 0rem;
+    --col-max: 520px;
+  }
+
+  .section-index,
+  .skill-marker {
+    display: none;
+  }
+
+  .stage-scrim--left {
+    background: linear-gradient(
+      to right,
+      hsla(var(--scrim-base), 0.92) 0%,
+      hsla(var(--scrim-base), 0.78) 45%,
+      hsla(var(--scrim-base), 0.42) 78%,
+      hsla(var(--scrim-base), 0.16) 100%
+    );
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --rail-x: 1.35rem;
+  }
+
+  .panel-content {
+    width: calc(100% - var(--rail-x) - 1.35rem);
+  }
+
+  .landing-pos,
+  .left-pos {
+    top: auto;
+    bottom: 4.5svh;
+    transform: none;
+  }
+
+  .slide-target {
+    transform: translateY(18px);
+  }
+
+  .slide-target.slid-in {
+    transform: none;
+  }
+
+  .editorial-stack {
+    max-height: 74svh;
+  }
+
+  .stage-scrim--bottom {
+    background: linear-gradient(
+      to top,
+      hsla(var(--scrim-base), 0.96) 0%,
+      hsla(var(--scrim-base), 0.90) 35%,
+      hsla(var(--scrim-base), 0.72) 62%,
+      hsla(var(--scrim-base), 0.30) 84%,
+      hsla(var(--scrim-base), 0)    100%
+    );
+  }
+
+  .h1-name {
+    font-size: clamp(1.5rem, 7.4vw, 2.4rem);
+  }
+}
