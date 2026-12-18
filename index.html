@@ -4,22 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080604" />
-  <title>Abdul Malik — Global Operations &amp; AI-Project Management</title>
-  <meta name="description" content="Abdul Malik — Accredited Classifier (ACB), Global Operations Manager specializing in AI-Project Management, Product Management, and Release Management." />
+  <title>Syed Abdul Malik — Global Operations &amp; AI-Project Management</title>
+  <meta name="description" content="Syed Abdul Malik — Accredited Classifier (ACB), Global Operations Manager specializing in AI-Project Management, Product Management, and Release Management." />
 
   <!-- Open Graph & Social Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Abdul Malik — Global Operations &amp; AI-Project Management" />
+  <meta property="og:title" content="Syed Abdul Malik — Global Operations &amp; AI-Project Management" />
   <meta property="og:description" content="Dynamic Global Operations Manager &amp; ACB Accredited Classifier delivering AAA titles and AI-powered automation workflows across global platforms." />
-  <meta property="og:image" content="Landing%20Page%20Video%20to%20frames%20(1st%20page%20to%202nd%20page%20animation)/ezgif-frame-001.png" />
+  <meta property="og:image" content="Landing%20Page%20Video%20to%20frames%20(1st%20page%20to%202nd%20page%20animation)/ezgif-frame-001.jpg" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Abdul Malik — Global Operations &amp; AI-Project Management" />
+  <meta name="twitter:title" content="Syed Abdul Malik — Global Operations &amp; AI-Project Management" />
   <meta name="twitter:description" content="Dynamic Global Operations Manager &amp; ACB Accredited Classifier delivering AAA titles and AI-powered automation workflows." />
-  <meta name="twitter:image" content="Landing%20Page%20Video%20to%20frames%20(1st%20page%20to%202nd%20page%20animation)/ezgif-frame-001.png" />
+  <meta name="twitter:image" content="Landing%20Page%20Video%20to%20frames%20(1st%20page%20to%202nd%20page%20animation)/ezgif-frame-001.jpg" />
 
-  <link rel="icon" type="image/png" href="Landing%20Page%20Video%20to%20frames%20(1st%20page%20to%202nd%20page%20animation)/ezgif-frame-001.png" />
+  <link rel="icon" type="image/jpeg" href="Landing%20Page%20Video%20to%20frames%20(1st%20page%20to%202nd%20page%20animation)/ezgif-frame-001.jpg" />
+  <link rel="preload" as="image" href="Landing%20Page%20Video%20to%20frames%20(1st%20page%20to%202nd%20page%20animation)/ezgif-frame-001.jpg" fetchpriority="high" />
 
   <!-- Google Fonts: Cinzel (Display), Inter (Editorial Body), JetBrains Mono (Slashed-Zero Indices & Tools) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,10 +40,18 @@
     <div class="stage-scrim stage-scrim--bottom" aria-hidden="true"></div>
 
     <div id="preload-screen" role="status" aria-live="polite">
+      <canvas id="fire-canvas" aria-hidden="true"></canvas>
+      <div class="preload-aura" aria-hidden="true"></div>
       <div class="preload-inner">
-        <span class="preload-monogram">AM</span>
-        <div class="preload-bar-wrap"><div class="preload-bar" id="preload-bar"></div></div>
-        <p id="preload-status" class="mono-num">Initializing sequence 000%</p>
+        <h2 class="preload-title">Syed Abdul Malik</h2>
+        <div class="preload-bar-wrap">
+          <div class="preload-bar" id="preload-bar"><span class="preload-spark" aria-hidden="true"></span></div>
+        </div>
+        <p id="preload-status">
+          <span class="fire-burn-text" data-text="Igniting the portfolio.">Igniting the portfolio.</span>
+          <span id="preload-pct" class="mono-num">000%</span>
+        </p>
+        <p class="preload-hint">Move cursor or tap to stoke the fire</p>
       </div>
     </div>
   </div>
@@ -54,14 +63,11 @@
   <section id="page-1" class="page-panel" aria-label="Landing">
     <div class="panel-content landing-pos">
       <div class="editorial-stack">
-        <p class="eyebrow">
-          <span class="section-index mono-num" aria-hidden="true">01</span>
-          Portfolio
-        </p>
+        <p class="eyebrow">Portfolio</p>
 
         <h1 id="p1-headline">
           <span class="h1-greeting">Hello, I'm</span>
-          <span class="h1-name">Abdul Malik</span>
+          <span class="h1-name">Syed Abdul Malik</span>
         </h1>
 
         <div class="accent-rule" aria-hidden="true"></div>
@@ -89,10 +95,7 @@
   <section id="page-2" class="page-panel" aria-label="Profile">
     <div class="panel-content left-pos slide-target">
       <div class="editorial-stack">
-        <p class="eyebrow">
-          <span class="section-index mono-num" aria-hidden="true">02</span>
-          Profile
-        </p>
+        <p class="eyebrow">Profile</p>
 
         <div class="accent-rule" aria-hidden="true"></div>
 
@@ -118,10 +121,7 @@
   <section id="page-3" class="page-panel" aria-label="Core Competencies">
     <div class="panel-content left-pos slide-target">
       <div class="editorial-stack">
-        <p class="eyebrow">
-          <span class="section-index mono-num" aria-hidden="true">03</span>
-          Core Competencies
-        </p>
+        <p class="eyebrow">Core Competencies</p>
 
         <div class="accent-rule" aria-hidden="true"></div>
 
@@ -136,28 +136,32 @@
           </li>
           <li class="skill-row">
             <span class="skill-marker mono-num" aria-hidden="true">03</span>
-            <span class="skill-text">Clear Communication<br /> Leadership &amp; Diplomacy</span>
+            <span class="skill-text">Clear Communication</span>
           </li>
           <li class="skill-row">
             <span class="skill-marker mono-num" aria-hidden="true">04</span>
-            <span class="skill-text">High Ownership &amp; accountability</span>
+            <span class="skill-text">Leadership &amp; Diplomacy</span>
           </li>
           <li class="skill-row">
             <span class="skill-marker mono-num" aria-hidden="true">05</span>
-            <span class="skill-text">Multi regional, Matrixed Team management</span>
+            <span class="skill-text">High Ownership &amp; accountability</span>
           </li>
           <li class="skill-row">
             <span class="skill-marker mono-num" aria-hidden="true">06</span>
+            <span class="skill-text">Multi regional, Matrixed Team management</span>
+          </li>
+          <li class="skill-row">
+            <span class="skill-marker mono-num" aria-hidden="true">07</span>
             <span class="skill-text"><span class="hl">AI-Project Management, Product Management and Release Management</span></span>
           </li>
           <li class="skill-row skill-row--highlight">
-            <span class="skill-marker mono-num" aria-hidden="true">07</span>
+            <span class="skill-marker mono-num" aria-hidden="true">08</span>
             <span class="skill-text">
               <strong class="skill-label">Business Tools:</strong> <span class="mono-inline">JAAS, SLACK, Outlook, Teams, AutoDesk FLC (MDM Management), Microsoft - 365, Google Suite</span>
             </span>
           </li>
           <li class="skill-row skill-row--highlight">
-            <span class="skill-marker mono-num" aria-hidden="true">08</span>
+            <span class="skill-marker mono-num" aria-hidden="true">09</span>
             <span class="skill-text">
               <strong class="skill-label">Finance:</strong> <span class="mono-inline">(Oracle Iprocurement, PO creation and budget alignments)</span>
             </span>
